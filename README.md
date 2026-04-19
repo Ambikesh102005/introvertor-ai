@@ -1,9 +1,10 @@
 # Kali System Agent
 
-A modular Python-based system automation and security agent. Provides an interactive CLI with 50+ built-in commands for system administration, network analysis, file operations, process management, security auditing, and shell execution.
+A modular Python-based system automation and security agent with AI-powered natural language understanding. Provides an interactive CLI with 50+ built-in commands and an AI chat mode powered by Claude or GPT for natural language system control.
 
 ## Features
 
+- **AI Chat Mode** - Talk naturally, the AI figures out what tools to use (Claude/GPT powered)
 - **System Information** - OS details, CPU, memory, disk, uptime, users
 - **Network Tools** - Port scanning, DNS lookup, ping, traceroute, interface info, connections
 - **File Operations** - Search, read, write, copy, move, delete, hash, SUID finder
@@ -14,17 +15,50 @@ A modular Python-based system automation and security agent. Provides an interac
 ## Quick Start
 
 ```bash
-# Interactive mode
-python kali_agent.py
+# Interactive mode (command mode with 50+ tools)
+python3 kali_agent.py
+
+# AI chat mode - talk naturally like with Claude
+python3 kali_agent.py ai
+
+# AI single query
+python3 kali_agent.py ai "scan my network and check for open ports"
 
 # Single command
-python kali_agent.py sysinfo
-python kali_agent.py scan 192.168.1.1
-python kali_agent.py ps cpu 10
+python3 kali_agent.py sysinfo
+python3 kali_agent.py scan 192.168.1.1
+python3 kali_agent.py ps cpu 10
 
 # Batch mode (commands from file)
-python kali_agent.py --batch commands.txt
+python3 kali_agent.py --batch commands.txt
 ```
+
+## AI Mode Setup
+
+The agent supports two AI providers. Set one of these environment variables:
+
+```bash
+# For Claude (recommended)
+export ANTHROPIC_API_KEY=your-api-key-here
+
+# For GPT
+export OPENAI_API_KEY=your-api-key-here
+```
+
+Then start AI mode:
+```bash
+python3 kali_agent.py ai
+```
+
+In AI mode, you can say things like:
+- "Show me system info and check if there are any security issues"
+- "Scan 192.168.1.1 for open ports"
+- "Find all Python files in /home that contain the word password"
+- "What processes are using the most memory?"
+- "Run a full security audit"
+- "Check if SSH is configured securely"
+
+The AI will plan and execute the right tools automatically.
 
 ## Command Reference
 
@@ -110,9 +144,11 @@ Any unrecognized command is automatically executed as a shell command.
 
 ```
 introvertor-ai/
-├── kali_agent.py          # Main entry point (CLI)
+├── kali_agent.py          # Main entry point (CLI + AI mode)
 ├── agent/
 │   ├── __init__.py        # Package init
+│   ├── ai_brain.py        # AI natural language engine (Claude/GPT)
+│   ├── ai_executor.py     # Bridges AI decisions to tool execution
 │   ├── dispatcher.py      # Command routing and parsing
 │   ├── system_info.py     # System information gathering
 │   ├── network.py         # Network scanning and tools
@@ -122,7 +158,8 @@ introvertor-ai/
 │   └── shell.py           # Shell command execution
 ├── tests/
 │   ├── __init__.py
-│   └── test_agent.py      # Unit tests
+│   ├── test_agent.py      # Core module tests (42 tests)
+│   └── test_ai.py         # AI module tests (21 tests)
 └── requirements.txt
 ```
 
